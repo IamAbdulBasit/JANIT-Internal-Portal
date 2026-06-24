@@ -1,0 +1,24 @@
+{
+  "name": "janit-internal-portal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "bdd:test": "bddgen && playwright test",
+    "bdd:test:headed": "bddgen && playwright test --headed",
+    "bdd:report": "playwright show-report",
+    "allure:report": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3",
+    "allure-playwright": "^3.0.0",
+    "dotenv": "^17.4.2",
+    "playwright-bdd": "^9.1.0",
+    "typescript": "^5.0.0"
+  }
+}
