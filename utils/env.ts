@@ -19,4 +19,10 @@ export const env = {
   get jiraBaseUrl(): string  { return process.env.JIRA_BASE_URL || ''; },
   get jiraApiToken(): string { return process.env.JIRA_API_TOKEN || ''; },
   get jiraEmail(): string    { return process.env.JIRA_EMAIL || ''; },
+  /**
+   * Headless toggle: true automatically in CI (GitHub Actions sets CI=true), headed by
+   * default locally so developers can still watch the browser while debugging. Runners
+   * have no display server, so headless:false there causes hangs/failures.
+   */
+  get headless(): boolean    { return process.env.CI === 'true' || process.env.CI === '1'; },
 };
