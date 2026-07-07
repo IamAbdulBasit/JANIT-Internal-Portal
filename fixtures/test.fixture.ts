@@ -1,7 +1,7 @@
 import { test as base } from 'playwright-bdd';
 import { createBdd } from 'playwright-bdd';
 import { Page } from '@playwright/test';
-import { LoginPage, AppHeaderPage, WorkOrderListPage } from '@pages/index';
+import { LoginPage, AppHeaderPage, WorkOrderListPage, WoNotesPage, WoDocumentsPage } from '@pages/index';
 
 const test = base.extend<{
   unauthPage: Page;
@@ -9,6 +9,8 @@ const test = base.extend<{
   unauthLoginPage: LoginPage;
   appHeaderPage: AppHeaderPage;
   workOrderListPage: WorkOrderListPage;
+  woNotesPage: WoNotesPage;
+  woDocumentsPage: WoDocumentsPage;
 }>({
   /** An unauthenticated page context — no stored auth state */
   unauthPage: async ({ browser }, use) => {
@@ -36,6 +38,16 @@ const test = base.extend<{
   /** WorkOrderListPage bound to the authenticated page fixture */
   workOrderListPage: async ({ page }, use) => {
     await use(new WorkOrderListPage(page));
+  },
+
+  /** WoNotesPage bound to the authenticated page fixture */
+  woNotesPage: async ({ page }, use) => {
+    await use(new WoNotesPage(page));
+  },
+
+  /** WoDocumentsPage bound to the authenticated page fixture */
+  woDocumentsPage: async ({ page }, use) => {
+    await use(new WoDocumentsPage(page));
   },
 });
 

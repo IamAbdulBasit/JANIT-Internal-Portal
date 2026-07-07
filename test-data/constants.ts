@@ -21,6 +21,18 @@ export const TIMEOUTS = {
 export const API_FRAGMENTS = {
   menuSecurityKey:   'get-menu-security-key',
   woInformation:     'get-work-order-information-by-order-num',
+  createOrderNotes:  'create-order-notes',
+  getOrderNotes:     'get-order-notes-by-order-number',
+} as const;
+
+/** Note types used for JANIT-8794 TinyMCE underline formatting tests */
+export const NOTE_TYPES = {
+  general: 'GENERAL',
+} as const;
+
+/** Document types used for JANIT-8794 TinyMCE underline formatting tests (Documents tab) */
+export const DOCUMENT_TYPES = {
+  general: 'General',
 } as const;
 
 /** JWT / auth error strings used in console and response body assertions */
