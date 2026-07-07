@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
+import { env } from '@utils/env';
 
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
@@ -30,7 +31,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL || 'https://demo.idsbeta.com',
     storageState: 'auth.json',
-    headless: false,
+    headless: env.headless,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'on-first-retry',

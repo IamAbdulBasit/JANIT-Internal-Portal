@@ -5,7 +5,7 @@ import { LoginPage } from '@pages/index';
 async function globalSetup(config: FullConfig) {
   const baseURL = (config.projects[0].use.baseURL ?? env.baseUrl).replace(/\/$/, '');
 
-  const browser = await chromium.launch({ headless: false });
+  const browser = await chromium.launch({ headless: env.headless });
   const page = await browser.newPage();
 
   const loginPage = new LoginPage(page);
